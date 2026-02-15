@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Moon Watcher 🌙</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="space"></canvas>
+
+<script>
+const canvas = document.getElementById("space");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const moonY = canvas.height * 0.7;
+let earthAngle = 0;
+
+// Resize support
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// Draw stars
+function drawStars() {
+  for (let i = 0; i < 100; i++) {
+    ctx.fillStyle = "white";
+    ctx.fillRect(
+      Math.random() * canvas.width,
+      Math.random() * canvas.height,
+      1,
+      1
+    );
+  }
+}
+
+// Draw Earth
+function drawEarth() {
+  const earthX = canvas.width / 2 + Math.cos(earthAngle) * 5;
+  const earthY = canvas.height * 0.25 + Math.sin(earthAngle) * 5;
+
+  ctx.beginPath();
+  ctx.arc(earthX, earthY, 60, 0, Math.PI * 2);
+  ctx.fillStyle = "#1e90ff";
+  ctx.fill();
+
+  // continents
+  ctx.beginPath();
+  ctx.arc(earthX - 15, earthY, 15, 0, Math.PI * 2);
+  ctx.fillStyle = "#2ecc71";
+  ctx.fill();
+
+  earthAngle += 0.002;
+}
+
+// Draw Moon
+function drawMoon() {
+  ctx.beginPath();
+  ctx.arc(canvas.width / 2, moonY, 300, Math.PI, 0);
+  ctx.fillStyle = "#ddd";
+  ctx.fill();
+}
+
+// Draw stick man
+function drawStickMan() {
+  const x = canvas.width / 2;
+  const y = moonY - 80;
+
+  ctx.strokeStyle = "white";
+  ctx.lineWidth = 3;
+
+  // head
+  ctx.beginPath();
+  ctx.arc(x, y - 20, 10, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // body
+  ctx.beginPath();
+  ctx.moveTo(x, y - 10);
+  ctx.lineTo(x, y + 25);
+  ctx.stroke();
+
+  // legs
+  ctx.beginPath();
+  ctx.moveTo(x, y + 25);
+  ctx.lineTo(x - 12, y + 45);
+  ctx.moveTo(x, y + 25);
+  ctx.lineTo(x + 12, y + 45);
+  ctx.stroke();
+
+  // arm pointing to Earth
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + 20, y - 10);
+  ctx.stroke();
+}
+
+// Animation loop
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  drawStars();
+  drawEarth();
+  drawMoon();
+  drawStickMan();
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
